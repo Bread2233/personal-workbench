@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Rebuild native modules for Electron
+        run: npm run rebuild
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Smoke test
+        run: npm test -- --disable-gpu
+
+      - name: Package (unpacked)
+        run: npx electron-builder --dir
+
+      - name: Upload unpacked build
+        uses: actions/upload-artifact@v4
+        with:
+          name: win-unpacked
+          path: _cleanup/dist/win-unpacked
+          retention-days: 7
