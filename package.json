@@ -1,20 +1,22 @@
 {
   "name": "workbench",
   "productName": "个人工作台",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "本地优先的个人效率工作台：待办、笔记、日程、番茄钟、剪贴板、天气农历，数据全部保存在本地 SQLite",
   "main": "src/main/index.js",
   "private": true,
   "license": "MIT",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "setup": "scripts\\setup.cmd",
     "setup:download": "scripts\\setup.cmd download",
     "start": "electron .",
-    "lint": "eslint src --ext .js",
-    "test": "electron . --smoke",
+    "lint": "eslint src test scripts",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test \"test/*.test.js\"",
+    "test:e2e": "electron . --smoke",
     "screenshots": "electron scripts/screenshots.js",
     "rebuild": "electron-rebuild -f -w better-sqlite3",
     "pack": "scripts\\setup.cmd && electron-builder --dir",

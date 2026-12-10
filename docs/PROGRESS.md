@@ -2,6 +2,29 @@
 
 > 每次完成一个模块/迭代，更新本文件并同步 AGENTS.md 与 docs/IPC_API.md、DATA_SCHEMA.md。
 
+## 工程化批次 — 统一错误提示 + 单元测试 ✅（2026-12-10，版本 0.4.1）
+
+**已完成**
+- 渲染层统一错误提示：新增 `src/renderer/errors.js`，把 IPC 失败收敛为右下角轻提示。
+  链路为 preload 捕获 `ipcRenderer.invoke` 失败 → `app:ipc-error` 上报 → 主进程回传窗口 → 提示；
+  140 余处 `window.api.invoke` 调用无需逐个加 try/catch，失败语义（rethrow）保持不变
+- 未捕获的 Promise 拒绝与页面运行时异常同样转成提示；同类错误 1.5 秒内去重，最多同屏 4 条，可手动关闭
+- 冒烟测试新增「统一错误提示」断言：故意触发一次 `todos:create` 失败，校验提示 DOM 出现，断言总数 22 → 23
+- 单元测试：`node --test` 覆盖 `recurrence.js`（none/daily/weekly/monthly、开始日期之前、31 日边界、未知规则）
+  与 `tag.js`（链接/邮箱/手机号/身份证/日期/密钥/长短文本/多行只看首行），共 14 项
+- 脚本调整：`npm test` = `test:unit` + `test:e2e`；新增 `test:unit` / `test:e2e`；`npm run lint` 覆盖 `test/` 与 `scripts/`
+- 引擎要求提升到 Node.js 22+（`node --test` 的 glob 参数需要）
+- 版本 0.4.1，Rollup：Release 附带 Windows 安装包
+
+**验证**
+- `npm run lint` 0 错误 0 警告
+- `npm run test`：14 项单元测试 + 23 项冒烟断言全部通过
+- 打包态 exe `--smoke` 通过
+
+**遗留事项**
+- 仅错误有统一提示，成功反馈仍是各页面自行处理（可在关键动作调用 `window.toast('已保存', 'success')`）
+- 主进程错误信息直接展示给用户，后续可引入错误码与友好文案映射
+
 ## 缺陷修复 — 主题切换与输入失焦 ✅（2026-08-10）
 
 **问题1 主题只能在每次打开时切换一次**

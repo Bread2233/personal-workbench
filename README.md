@@ -10,7 +10,7 @@
 [![SQLite](https://img.shields.io/badge/SQLite-local--first-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows&logoColor=white)](#已知限制)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.4.0-4f8cff)](../../releases)
+[![Version](https://img.shields.io/badge/version-0.4.1-4f8cff)](../../releases)
 [![CI](https://github.com/Bread2233/personal-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/Bread2233/personal-workbench/actions/workflows/ci.yml)
 
 [中文](README.md) | [English](README.en.md)
@@ -75,7 +75,7 @@
 
 ## 快速开始
 
-需要 Node.js 20+（推荐 22/24）。
+需要 Node.js 22+（推荐 22/24）。
 
 ```bash
 npm install        # 安装依赖
@@ -91,7 +91,9 @@ npm start          # 启动应用
 |---|---|
 | `npm start` | 启动应用 |
 | `npm run lint` | ESLint 检查 |
-| `npm test` | 冒烟测试：临时数据库 + 22 项端到端断言，失败时退出码非 0 |
+| `npm test` | 单元测试 + 冒烟测试（临时数据库 + 23 项端到端断言），失败时退出码非 0 |
+| `npm run test:unit` | 只跑单元测试（`node --test`，覆盖重复规则与剪贴板智能分类） |
+| `npm run test:e2e` | 只跑冒烟测试（`electron . --smoke`） |
 | `npm run screenshots` | 用演示数据重新生成 `docs/screenshots/` |
 | `npm run rebuild` | 原生模块重编译 |
 | `npm run pack` | 输出未打包目录到 `_cleanup/dist` |

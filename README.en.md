@@ -10,7 +10,7 @@
 [![SQLite](https://img.shields.io/badge/SQLite-local--first-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows&logoColor=white)](#known-limitations)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.4.0-4f8cff)](../../releases)
+[![Version](https://img.shields.io/badge/version-0.4.1-4f8cff)](../../releases)
 [![CI](https://github.com/Bread2233/personal-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/Bread2233/personal-workbench/actions/workflows/ci.yml)
 
 [中文](README.md) | [English](README.en.md)
@@ -71,7 +71,7 @@ Cross-cutting: global search `Ctrl+K`, system/light/dark theme, custom accent co
 
 ## Getting started
 
-Requires Node.js 20+ (22/24 recommended).
+Requires Node.js 22+ (22/24 recommended).
 
 ```bash
 npm install        # install dependencies
@@ -85,7 +85,9 @@ npm start          # launch the app
 |---|---|
 | `npm start` | Launch the app |
 | `npm run lint` | ESLint |
-| `npm test` | Smoke test: temp database + 22 end-to-end assertions, non-zero exit on failure |
+| `npm test` | Unit tests + smoke test (temp database, 23 end-to-end assertions), non-zero exit on failure |
+| `npm run test:unit` | Unit tests only (`node --test`: recurrence rules and clipboard auto-tagging) |
+| `npm run test:e2e` | Smoke test only (`electron . --smoke`) |
 | `npm run screenshots` | Regenerate `docs/screenshots/` with demo data |
 | `npm run rebuild` | Rebuild native modules |
 | `npm run pack` | Unpacked build into `_cleanup/dist` |

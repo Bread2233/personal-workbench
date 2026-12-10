@@ -65,7 +65,9 @@ scripts/setup.cmd     # 下载/缓存环境配置（--download 重新拉取 elec
 | 命令 | 说明 |
 |---|---|
 | `npm start` | 启动应用 |
-| `npm test` | 冒烟测试：临时数据目录 + 22 项断言，失败退出码非 0 |
+| `npm test` | 单元测试 + 冒烟测试：临时数据目录 + 23 项断言，失败退出码非 0 |
+| `npm run test:unit` | 只跑单元测试（`node --test`） |
+| `npm run test:e2e` | 只跑冒烟测试（`electron . --smoke`） |
 | `npm run lint` | ESLint 检查 |
 | `npm run screenshots` | 用演示数据重新生成 `docs/screenshots/` |
 | `npm run rebuild` | 原生模块（better-sqlite3）针对 Electron 重建，装/升级依赖后必须执行 |
