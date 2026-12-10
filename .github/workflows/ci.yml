@@ -27,8 +27,11 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Unit tests
+        run: npm run test:unit
+
       - name: Smoke test
-        run: npm test -- --disable-gpu
+        run: npm run test:e2e -- --disable-gpu
 
       - name: Package (unpacked)
         run: npx electron-builder --dir
