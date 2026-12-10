@@ -1,0 +1,11 @@
+node_modules/
+_downloads/
+_cleanup/
+_data/
+*.log
+.DS_Store
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.bak

@@ -1,0 +1,17 @@
+appId: com.workbench.app
+productName: 个人工作台
+directories:
+  output: _cleanup/dist
+files:
+  - src/**
+  - assets/**
+  - package.json
+win:
+  target:
+    - nsis
+  icon: assets/icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: 个人工作台

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' 'unsafe-inline';"
+  />
+  <title>快捷捕获</title>
+  <link rel="stylesheet" href="styles/capture.css" />
+</head>
+<body>
+  <div class="cap-bar">
+    <span class="cap-title">快捷捕获</span>
+    <button id="cap-close" class="cap-close" title="关闭">&#215;</button>
+  </div>
+  <textarea id="cap-input" class="cap-input" spellcheck="false" placeholder="记下你的想法，Enter 存为便签，Ctrl+Enter 存为待办，Esc 关闭&#10;&#10;颜色标签：以 红/橙/黄/绿/蓝/紫/重要/紧急/提醒 等开头自动配色&#10;剪辑：直接 Ctrl+V 图片即存为图片便签"></textarea>
+  <div class="cap-actions">
+    <button id="cap-note" class="cap-btn">存为便签</button>
+    <button id="cap-todo" class="cap-btn cap-todo">存为待办</button>
+  </div>
+  <script src="capture.js"></script>
+</body>
+</html>

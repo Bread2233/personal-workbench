@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:;"
+  />
+  <title>个人工作台</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div class="brand-name">个人工作台</div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-footer">
+        <button id="theme-toggle" class="footer-btn" title="切换深色/浅色主题">主题</button>
+        <span id="status-badge" class="status-badge" title="数据库连接状态">…</span>
+      </div>
+    </aside>
+    <main class="content" id="content"></main>
+  </div>
+  <div id="search-mask" class="search-mask hidden">
+    <div class="search-box">
+      <input
+        id="search-input"
+        class="search-input"
+        placeholder="搜索 待办 / 笔记 / 日程 / 快捷启动 / 便签 / 提醒…"
+        spellcheck="false"
+      />
+      <div id="search-results" class="search-results"></div>
+      <div class="search-hint">Enter 打开首条 · Esc 关闭 · Ctrl+K 唤出</div>
+    </div>
+  </div>
+  <script src="lib/marked.min.js"></script>
+  <script src="lib/purify.min.js"></script>
+  <script src="app.js"></script>
+  <script src="pages/dashboard.js"></script>
+  <script src="pages/todos.js"></script>
+  <script src="pages/weather.js"></script>
+  <script src="pages/notes.js"></script>
+  <script src="pages/calendar.js"></script>
+  <script src="pages/launcher.js"></script>
+  <script src="pages/monitor.js"></script>
+  <script src="pages/clipboard.js"></script>
+  <script src="pages/pomodoro.js"></script>
+  <script src="pages/capture.js"></script>
+  <script src="pages/reminders.js"></script>
+  <script src="pages/settings.js"></script>
+</body>
+</html>
