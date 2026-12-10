@@ -101,6 +101,15 @@ function registerIpc() {
     return;
   }
 
+  // 渲染层 IPC 失败回传：preload 捕获后转成轻提示事件，页面无需为每处调用写 try/catch
+  ipcMain.on('app:ipc-error', (event, payload) => {
+    if (!payload || !event.sender) return;
+    event.sender.send('app:ipc-error', {
+      channel: String(payload.channel || ''),
+      message: String(payload.message || '').slice(0, 400),
+    });
+  });
+
   registerCrud('todos', 'todos', { searchable: ['title', 'note'] });
   registerCrud('notes', 'notes', { searchable: ['title', 'content'] });
   registerCrud('events', 'events', { searchable: ['title'] });

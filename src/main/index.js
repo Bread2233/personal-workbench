@@ -134,7 +134,9 @@ function createWindow() {
 
 function runSmoke() {
   const failures = [];
+  let total = 0;
   const check = (ok, label) => {
+    total += 1;
     if (!ok) failures.push(label);
   };
   const rendererErrors = [];
@@ -280,8 +282,19 @@ function runSmoke() {
         const cleared = await window.api.invoke('data:clearTrash');
         const statsAfter = await window.api.invoke('data:stats');
 
+        // 统一错误提示：故意触发一次失败，验证 preload → 主进程 → 轻提示整条链路
+        let ipcErrorToast = false;
+        try {
+          await window.api.invoke('todos:create', {});
+        } catch {
+          await new Promise((resolve) => setTimeout(resolve, 400));
+          const host = document.getElementById('toast-host');
+          ipcErrorToast = !!host && host.querySelectorAll('.toast-error').length > 0 && host.textContent.includes('失败');
+        }
+
         return {
           api: typeof window.api,
+          ui: { toast: typeof window.toast, ipcErrorToast },
           modules: Object.keys(window.Modules || {}),
           todos: list.length,
           crud: { created: !!created.id, updated: updated.title, removed: !stillThere },
@@ -362,7 +375,8 @@ function runSmoke() {
     );
     check(r.dashboard.today && r.dashboard.pending >= 0 && r.dashboard.pomodoro >= 0, '今日总览聚合');
 
-    console.log(`[SMOKE] checks=${22 - failures.length}/22`);
+    check(r.ui && r.ui.toast === 'function' && r.ui.ipcErrorToast, '统一错误提示未生效');
+    console.log(`[SMOKE] checks=${total - failures.length}/${total}`);
     console.log(`[SMOKE] renderer=${JSON.stringify(result)}`);
     if (rendererErrors.length) console.log(`[SMOKE] renderer-errors=${JSON.stringify(rendererErrors)}`);
     finish();
