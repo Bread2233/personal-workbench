@@ -6,7 +6,24 @@ const os = require('os');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'docs', 'screenshots');
-const DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'workbench-shots-'));
+const DATA_DIR = createDataDir();
+
+function createDataDir() {
+  const base = os.tmpdir();
+  try {
+    for (const name of fs.readdirSync(base)) {
+      if (!name.startsWith('workbench-shots-')) continue;
+      try {
+        fs.rmSync(path.join(base, name), { recursive: true, force: true });
+      } catch {
+        /* 仍被占用则留到下次 */
+      }
+    }
+  } catch {
+    /* ignore */
+  }
+  return fs.mkdtempSync(path.join(base, 'workbench-shots-'));
+}
 
 app.disableHardwareAcceleration();
 app.setPath('userData', DATA_DIR);

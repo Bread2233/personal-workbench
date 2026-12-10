@@ -14,7 +14,25 @@ const reminders = require('./reminders');
 const autobackup = require('./autobackup');
 
 const SMOKE = process.argv.includes('--smoke');
-const SMOKE_DATA_DIR = SMOKE ? fs.mkdtempSync(path.join(os.tmpdir(), 'workbench-smoke-')) : null;
+const SMOKE_DATA_DIR = SMOKE ? createSmokeDir() : null;
+
+// 清理上一次冒烟测试遗留的临时目录（进程退出后文件锁才会释放）
+function createSmokeDir() {
+  const base = os.tmpdir();
+  try {
+    for (const name of fs.readdirSync(base)) {
+      if (!name.startsWith('workbench-smoke-')) continue;
+      try {
+        fs.rmSync(path.join(base, name), { recursive: true, force: true });
+      } catch {
+        /* 仍被占用则留到下次 */
+      }
+    }
+  } catch {
+    /* ignore */
+  }
+  return fs.mkdtempSync(path.join(base, 'workbench-smoke-'));
+}
 
 // 冒烟测试始终使用临时 userData，避免清空开发/正式数据
 // 开发态（未打包）把全部运行时数据收拢到项目内 _data/，不污染系统 AppData
