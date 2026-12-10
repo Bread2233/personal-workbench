@@ -11,6 +11,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows&logoColor=white)](#known-limitations)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 [![Version](https://img.shields.io/badge/version-0.4.0-4f8cff)](../../releases)
+[![CI](https://github.com/Bread2233/personal-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/Bread2233/personal-workbench/actions/workflows/ci.yml)
 
 [中文](README.md) | [English](README.en.md)
 
